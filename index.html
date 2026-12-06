@@ -76,12 +76,13 @@ button:focus-visible{outline:3px solid #ff8c42;outline-offset:3px}
 .md[aria-pressed=true]{background:#ffd23f;border-color:#c99a00;color:#3a2a00}
 .md small{font-size:13px;opacity:.8}
 .duo{display:flex;justify-content:center;height:56px}.pv{width:44px;height:56px}
-.sw{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:7px;margin:6px 0}
+.sw{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;margin:6px 0}
 .sw .nm{width:58px;text-align:start;font-weight:800;font-size:14px}
 .kcs{display:grid;gap:8px}.kc{background:var(--soft);border-radius:14px;padding:8px 6px 4px}.kc>b{display:block;font-size:15px}
-.c{width:40px;height:40px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9d6e8;padding:0}
+.c{width:36px;height:36px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #c9d6e8;padding:0}
 .c[aria-pressed=true]{box-shadow:0 0 0 3px var(--ink);transform:scale(1.08)}
-@media(max-width:420px){.card{padding:14px 12px 16px}.card h3{margin:10px 0 6px}.card h2{margin-bottom:8px}.c{width:34px;height:34px}.sw{gap:5px}.md small{font-size:12px}}
+@media(max-width:480px){.sw .nm{width:100%;text-align:center;font-size:13px}}
+@media(max-width:420px){.card{padding:14px 12px 16px}.card h3{margin:10px 0 6px}.card h2{margin-bottom:8px}.c{width:33px;height:33px}.sw{gap:4px}.md small{font-size:12px}}
 .ttlmode .pad{display:none}
 .ov.t{background:linear-gradient(rgba(14,22,40,.05),rgba(14,22,40,.5));cursor:pointer;text-align:center;color:#fff}
 .ttl h2{margin:0;font-size:clamp(18px,4.4vw,42px);line-height:1.35;color:#ffd23f;text-shadow:3px 3px 0 #2a1a10,-2px -2px 0 #2a1a10,2px -2px 0 #2a1a10,-2px 2px 0 #2a1a10;text-wrap:balance}
@@ -128,9 +129,9 @@ const ro=new ResizeObserver(fit);ro.observe(cv);
 
 const store={get(k,d){try{const v=localStorage.getItem('volpino-'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('volpino-'+k,JSON.stringify(v))}catch(e){}}};
 const S={mode:'menu',world:0,hx:110,mx:72,mt:72,hy:0,vy:0,kb:0,lives:3,maxL:3,score:0,level:1,qn:0,lvOk:0,e:null,q:null,typed:'',timer:0,flash:0,gap:1,jt:0,jx0:0,parts:[],pops:[],wrongQ:[],since:0,missed:{},enemies:0,t:0,
-  livesOpt:5,qpl:10,sub:false,who:store.get('who','z'),turn:'z',col:{z:store.get('colz','#738677'),m:store.get('colm','#f4b942')},shoe:{z:store.get('shoez','#e63946'),m:store.get('shoem','#3a86ff')},best:Object.assign({z:0,m:0,zm:0},store.get('best3',{}))};
-const PAL=[['#738677','salvia'],['#e63946','rosso'],['#3a86ff','blu'],['#f4b942','giallo'],['#2a9d8f','verde'],['#9b5de5','viola']];
-['z','m'].forEach(k=>{if(!PAL.some(p=>p[0]===S.col[k]))S.col[k]=PAL[k==='z'?0:3][0]});
+  livesOpt:5,qpl:10,sub:false,who:store.get('who','z'),turn:'z',col:{z:store.get('felpa_z','#e63946'),m:store.get('felpa_m','#3a86ff')},shoe:{z:store.get('scarpe_z','#e63946'),m:store.get('scarpe_m','#3a86ff')},best:Object.assign({z:0,m:0,zm:0},store.get('best3',{}))};
+const PAL=[['#e63946','rosso'],['#f77f00','arancione'],['#ffd23f','giallo'],['#3bb273','verde'],['#2a9d8f','verde acqua'],['#3a86ff','blu'],['#9b5de5','viola'],['#738677','grigio verde']];
+['z','m'].forEach(k=>{const d=k==='z'?'#e63946':'#3a86ff';if(!PAL.some(p=>p[0]===S.col[k]))S.col[k]=d;if(!PAL.some(p=>p[0]===S.shoe[k]))S.shoe[k]=d});
 if(!['z','m','zm'].includes(S.who))S.who='z';
 const NAME={z:'Zeno',m:'Milo'};
 const PLAY=['walk','ask','jump','bounce','charge','reveal'];
@@ -335,7 +336,7 @@ function kid(x,y,o){
   else if(c===2){pants=sh='#8a5a2b';shD='#6f4620';shoe='#3a2a1a';hand='#5a3a1e'}
   else if(c===3){pants=sh;shoe='#5a3a1e'}
   else if(c===5){pants=sh=hand='#eef1f6';shD='#cfd5df';shoe='#9aa0b5'}
-  else if(c===6){pants='#2f3e5c';shoe='#6b4423';hand='#e63946'}
+  else if(c===6){pants='#2f3e5c';shoe='#6b4423';hand=o.shoe}
   else if(c===7){pants=sh=hand='#c9ced6';shD='#a9afb9';shoe='#4a4f57'}
   else if(c===4){pants='#8a7350';sh='#c9ad72';shD='#a88f5a';shoe='#6b4423'}
   else if(c===8){pants=sh='#6fb3a0';shD='#5a9786';shoe='#2b2d42';hand='#2b2d42'}
@@ -385,7 +386,7 @@ function kid(x,y,o){
   else if(c===4){ctx.strokeStyle='rgba(0,0,0,.3)';ctx.lineWidth=1.2;ctx.strokeRect(-6,-21+br,4,4);ctx.strokeStyle=OUT;ctx.lineWidth=2;poly([-3,-27+br,9,-27+br,3,-20+br],o.shirt,1);
     ctx.strokeStyle='#4a3020';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-3,-26+br);ctx.lineTo(1,-17+br);ctx.moveTo(8,-26+br);ctx.lineTo(6,-17+br);ctx.stroke();ctx.strokeStyle=OUT;ctx.lineWidth=1.5;
     ctx.fillStyle='#2b2d42';rr(0,-18+br,3.5,6,1.2);ctx.fill();ctx.stroke();rr(4,-18+br,3.5,6,1.2);ctx.fill();ctx.stroke();ell(1.7,-12.5+br,1.2,.8,'#7df9ff');ell(5.7,-12.5+br,1.2,.8,'#7df9ff');ctx.lineWidth=2}
-  if(c===6){ctx.fillStyle='#ffd23f';rr(-3,-28+br,16,6,3);ctx.fill();ctx.stroke();poly([0,-24+br,-7,-15+br+Math.sin(T*6)*1.5,-2,-14+br,3,-23+br],'#ffd23f',1)}
+  if(c===6){ctx.fillStyle=o.shoe;rr(-3,-28+br,16,6,3);ctx.fill();ctx.stroke();poly([0,-24+br,-7,-15+br+Math.sin(T*6)*1.5,-2,-14+br,3,-23+br],o.shoe,1)}
   if(c===8){ctx.fillStyle='#ffd23f';ctx.fillRect(-8,-14.5+br,16,2.5);ell(4,-22+br,2.6,2.6,o.shirt,1);stem(up?[[-14,-20+br],[-6,-30+br],[2,-36+br]]:[[-14,-20+br],[-6,-9+br],[5,-11+br],[9,-19+br]],'#444',1.8)}
   if(CAR){const b=Math.sin(T*17)*.6,ac=o.shoe;
     [[-13,-5],[15,-5]].forEach(([wx,wy])=>{ell(wx,wy,5.5,5.5,'#2b2d42',1);ctx.save();ctx.translate(wx,wy);ctx.rotate(T*14);ctx.strokeStyle='#c3c8d4';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(-3,0);ctx.lineTo(3,0);ctx.moveTo(0,-3);ctx.lineTo(0,3);ctx.stroke();ctx.restore()});
@@ -423,7 +424,7 @@ function kid(x,y,o){
     ctx.strokeStyle='rgba(255,255,255,.85)';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(3,-38,12.5,3.7,4.5);ctx.stroke();ctx.strokeStyle=OUT;ctx.lineWidth=2;
     ctx.fillStyle='#9aa0b5';rr(-10,-26,26,5,2);ctx.fill();ctx.stroke();
   }else if(c===7){
-    ell(2,-38,15,14.5,sh,1);ctx.fillStyle='#f0b429';rr(3,-43,14,11,4);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.65)';ctx.fillRect(6,-41,2,7);
+    ell(2,-38,15,14.5,sh,1);ctx.fillStyle=o.shirt;rr(3,-43,14,11,4);ctx.fill();ctx.stroke();ctx.fillStyle='rgba(255,255,255,.65)';ctx.fillRect(6,-41,2,7);
     ell(14,-28,3,3,'#6b7078',1);ctx.strokeStyle='rgba(255,255,255,.5)';ctx.beginPath();ctx.arc(2,-38,11,3.4,4.3);ctx.stroke();ctx.strokeStyle=OUT;
   }else{
     face();
@@ -432,7 +433,7 @@ function kid(x,y,o){
       ctx.fillStyle='#ffd23f';rr(-14,-46,32,4,2);ctx.fill();ctx.stroke();ell(15,-49,3.2,3.2,'#fff7b0',1)}
     if(c===4){ell(2,-46,19,3.6,'#d8c08a',1);ctx.beginPath();ctx.ellipse(2,-46,12,8.5,0,Math.PI,0);ctx.closePath();ctx.fillStyle='#d8c08a';ctx.fill();ctx.stroke();ctx.fillStyle='#6b4423';ctx.fillRect(-10,-48.5,24,3)}
     if(c===8){ctx.fillStyle='#2b2d42';ctx.fillRect(-11,-47,25,3.5);ell(7,-47,4,3.2,'#7df9ff',1);ell(13.5,-46.5,3,3,'#7df9ff',1);ell(6,-48,1.2,1,'#fff')}
-    if(c===6){ctx.beginPath();ctx.ellipse(2,-44,14,11,0,Math.PI,0);ctx.closePath();ctx.fillStyle='#e63946';ctx.fill();ctx.stroke();
+    if(c===6){ctx.beginPath();ctx.ellipse(2,-44,14,11,0,Math.PI,0);ctx.closePath();ctx.fillStyle=o.shoe;ctx.fill();ctx.stroke();
       ctx.fillStyle='#fff';rr(-12.5,-46,29,6,3);ctx.fill();ctx.stroke();ell(2,-56,4.2,4.2,'#fff',1);
       const bp=mod(T*.8+(Z?0:1.3),2.4);if(bp<1){ctx.globalAlpha=(1-bp)*.9;ell(19+bp*14,-29-bp*5,2.5+bp*5,2+bp*3.5,'#fff');ell(24+bp*18,-31-bp*7,1.5+bp*3.5,1.5+bp*3,'#fff');ctx.globalAlpha=1}}
   }
@@ -444,7 +445,7 @@ const running=()=>S.mode==='walk'||S.mode==='menu'||S.mode==='title';
 const shade=(h,f)=>'#'+[1,3,5].map(i=>Math.round(parseInt(h.slice(i,i+2),16)*f).toString(16).padStart(2,'0')).join('');
 const CST=[0,1,2,3,4,8,5,6,7,9,10];
 const costume=()=>S.mode==='win'?0:CST[LI()];
-const SPAL=[['#e63946','rosse'],['#3a86ff','blu'],['#3bb273','verdi'],['#ffd23f','gialle'],['#9b5de5','viola'],['#f77f00','arancioni']];
+const SPAL=PAL;
 const cfg=k=>({...(k==='z'?ZENO:MILO),k,cos:costume(),shoe:S.shoe[k],shirt:S.col[k],shirtD:shade(S.col[k],.8)});
 const other=k=>k==='z'?'m':'z';
 function hero(){
@@ -629,8 +630,8 @@ function title(){
 function recTxt(){const b=S.best[S.who];return b?`Record: <b>${b}</b> stelline`:''}
 function menu(){
   Object.assign(S,{mode:'menu',sub:false,level:1,e:null,q:null,hx:110,hy:0,flash:0,turn:S.who==='m'?'m':'z'});setDisp();
-  const sw=k=>`<div class="kc"><b>${NAME[k]}</b><div class="sw"><span class="nm">Felpa</span>${PAL.map(([c,n])=>`<button class="c" data-k="${k}" data-c="${c}" style="background:${c}" aria-label="Felpa ${n} per ${NAME[k]}" aria-pressed="${S.col[k]===c}"></button>`).join('')}</div>
-    <div class="sw"><span class="nm">Scarpe</span>${SPAL.map(([c,n])=>`<button class="c" data-k="${k}" data-s="${c}" style="background:${c}" aria-label="Scarpe ${n} per ${NAME[k]}" aria-pressed="${S.shoe[k]===c}"></button>`).join('')}</div></div>`;
+  const sw=k=>`<div class="kc"><b>${NAME[k]}</b><div class="sw"><span class="nm">Felpa</span>${PAL.map(([c,n])=>`<button class="c" data-k="${k}" data-c="${c}" style="background:${c}" aria-label="Felpa color ${n} per ${NAME[k]}" aria-pressed="${S.col[k]===c}"></button>`).join('')}</div>
+    <div class="sw"><span class="nm">Scarpe</span>${SPAL.map(([c,n])=>`<button class="c" data-k="${k}" data-s="${c}" style="background:${c}" aria-label="Scarpe color ${n} per ${NAME[k]}" aria-pressed="${S.shoe[k]===c}"></button>`).join('')}</div></div>`;
   ov.className='ov';
   ov.innerHTML=`<div class="card"><h2 class="px">Chi gioca?</h2>
     <div class="modes">
@@ -711,8 +712,8 @@ ov.addEventListener('click',ev=>{
   if(S.mode==='title'){title_go();return}
   const b=ev.target.closest('button');if(!b)return;
   if(b.dataset.who){S.who=b.dataset.who;store.set('who',S.who);S.turn=S.who==='m'?'m':'z';ov.querySelectorAll('[data-who]').forEach(x=>x.setAttribute('aria-pressed',x===b));$('rec').innerHTML=recTxt();return}
-  if(b.dataset.c){const k=b.dataset.k;S.col[k]=b.dataset.c;store.set('col'+k,S.col[k]);ov.querySelectorAll(`.c[data-k="${k}"][data-c]`).forEach(x=>x.setAttribute('aria-pressed',x===b));previews();return}
-  if(b.dataset.s){const k=b.dataset.k;S.shoe[k]=b.dataset.s;store.set('shoe'+k,S.shoe[k]);ov.querySelectorAll(`.c[data-k="${k}"][data-s]`).forEach(x=>x.setAttribute('aria-pressed',x===b));previews();return}
+  if(b.dataset.c){const k=b.dataset.k;S.col[k]=b.dataset.c;store.set('felpa_'+k,S.col[k]);ov.querySelectorAll(`.c[data-k="${k}"][data-c]`).forEach(x=>x.setAttribute('aria-pressed',x===b));previews();return}
+  if(b.dataset.s){const k=b.dataset.k;S.shoe[k]=b.dataset.s;store.set('scarpe_'+k,S.shoe[k]);ov.querySelectorAll(`.c[data-k="${k}"][data-s]`).forEach(x=>x.setAttribute('aria-pressed',x===b));previews();return}
   if(b.dataset.env){const i=+b.dataset.env,p=ENV.indexOf(i);if(p>=0)ENV.splice(p,1);else ENV.push(i);const er=$('err');if(er)er.hidden=true;envInfo();return}
   if(b.dataset.q){S.qpl=+b.dataset.q;store.set('qpl',S.qpl);ov.querySelectorAll('[data-q]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
   if(b.dataset.l){S.livesOpt=+b.dataset.l;ov.querySelectorAll('[data-l]').forEach(x=>x.setAttribute('aria-pressed',x===b));return}
